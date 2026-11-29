@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dk7hwu6sa5vme" path="res://Scene/enemies.gd" id="3_4jv7b"]
 [ext_resource type="Theme" uid="uid://b11g55eg8h4wi" path="res://Resource/theme.tres" id="5_ihreq"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="6_h8jt7"]
+[ext_resource type="PackedScene" uid="uid://mo1up8lwhsla" path="res://Scene/stop_panel.tscn" id="6_twwsd"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_sagxc"]
 [ext_resource type="Script" uid="uid://dimvdouy8g0sv" path="res://addons/phantom_camera/scripts/resources/phantom_camera_noise_2d.gd" id="8_8f6ah"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="8_sagxc"]
@@ -37,8 +38,10 @@ tile_map_data = PackedByteArray("AAARABAAAAAAAAgAAAARABEAAAAAAAkAAAARABIAAAAAAAo
 tile_set = ExtResource("1_w51g1")
 
 [node name="Player" parent="." unique_id=1247792071 instance=ExtResource("1_mhtsl")]
+process_mode = 1
 
 [node name="Enemies" type="Node2D" parent="." unique_id=750835913]
+process_mode = 1
 script = ExtResource("3_4jv7b")
 
 [node name="StartLayer" type="CanvasLayer" parent="." unique_id=1435178424]
@@ -75,6 +78,10 @@ layout_mode = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(0, 0)
 text = "退出"
+
+[node name="StopPanel" parent="StartLayer" unique_id=16765335 instance=ExtResource("6_twwsd")]
+process_mode = 2
+visible = false
 
 [node name="PhantomCamera2D" type="Node2D" parent="." unique_id=353545929]
 top_level = true

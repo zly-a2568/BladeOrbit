@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://mo1up8lwhsla"]
+
+[ext_resource type="Theme" uid="uid://b11g55eg8h4wi" path="res://Resource/theme.tres" id="1_3hpya"]
+[ext_resource type="Script" uid="uid://bdu7cu54d4aga" path="res://Scene/stop_panel.gd" id="2_io17b"]
+[ext_resource type="Shader" uid="uid://eaim6s441yv6" path="res://Shader/blur.gdshader" id="3_m6nd2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aqfuc"]
+shader = ExtResource("3_m6nd2")
+shader_parameter/blur_amount = 1.0000000475
+shader_parameter/mix_amount = 0.50000002375
+shader_parameter/color_over = Color(0, 0, 0, 1)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_fiv7a"]
+
+[node name="StopPanel" type="Control" unique_id=16765335]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_3hpya")
+script = ExtResource("2_io17b")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=840571162]
+material = SubResource("ShaderMaterial_aqfuc")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CanvasTexture_fiv7a")
+
+[node name="Volume" type="VBoxContainer" parent="." unique_id=1659481396]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -77.5
+offset_right = 170.0
+offset_bottom = 77.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Label" type="Label" parent="Volume" unique_id=1171413500]
+layout_mode = 2
+text = "音量"
+horizontal_alignment = 1
+
+[node name="BackgroundVolume" type="HBoxContainer" parent="Volume" unique_id=1199373932]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Volume/BackgroundVolume" unique_id=157769261]
+layout_mode = 2
+text = "背景音乐"
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="Volume/BackgroundVolume" unique_id=1299876346]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+offset_transform_pivot_ratio = Vector2(0, 0)
+offset_transform_visual_only = false
+
+[node name="SoundVolume" type="HBoxContainer" parent="Volume" unique_id=1358398095]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Volume/SoundVolume" unique_id=1308444106]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "  音效  "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="Volume/SoundVolume" unique_id=1584010047]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+offset_transform_pivot_ratio = Vector2(0, 0)
+offset_transform_visual_only = false
+
+[connection signal="value_changed" from="Volume/SoundVolume/HSlider" to="." method="_on_sound_value_changed"]

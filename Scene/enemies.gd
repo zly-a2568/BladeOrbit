@@ -55,7 +55,7 @@ func _on_player_died():
 	process_mode=Node.PROCESS_MODE_DISABLED
 
 func _physics_process(delta: float) -> void:
-	if not game.started:
+	if not game.started and not game.stop:
 		return
 	_tick_spawning(delta)
 	_update_player_tile()

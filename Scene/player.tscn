@@ -235,6 +235,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("4_c68nv")
 
 [node name="StandaloneLayer" type="CanvasLayer" parent="." unique_id=880747269]
+layer = 0
 
 [node name="Knob" type="TouchScreenButton" parent="StandaloneLayer" unique_id=871839029]
 process_mode = 1

@@ -2,10 +2,12 @@ extends Node2D
 
 @onready var mask: TextureRect = $GameOverLayer/Mask
 @onready var game_over_label: Label = $GameOverLayer/Label
+@onready var stop_panel: Control = $StartLayer/StopPanel
 
 var started:bool=false
 var can_restart:bool=false
 signal game_started()
+var stop:bool=false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,7 +21,17 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if not started:
+		return
+	if stop:
+		get_tree().paused=true
+		stop_panel.show_panel()
+	else:
+		if not get_tree().paused:
+			return
+		get_tree().paused=false
+		stop_panel.hide_panel()
+		
 
 func _input(event: InputEvent) -> void:
 	if can_restart:
@@ -27,6 +39,10 @@ func _input(event: InputEvent) -> void:
 			if (event as InputEventMouseButton).button_index==MouseButton.MOUSE_BUTTON_LEFT:
 				GameManager.reset()
 				GameManager.change_scene("res://Scene/game.tscn")
+	else:
+		if event is InputEventKey:
+			if (event as InputEventKey).keycode==KEY_ESCAPE and event.pressed:
+				stop=not stop
 		
 
 func _on_player_died() -> void:
