@@ -21,7 +21,7 @@ config/icon="res://icon.svg"
 [audio]
 
 buses/default_bus_layout="uid://h823hs4b68e3"
-general/default_playback_type=1
+general/default_playback_type.web=0
 
 [autoload]
 

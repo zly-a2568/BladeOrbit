@@ -90,4 +90,5 @@ offset_transform_scale = Vector2(2, 2)
 offset_transform_pivot_ratio = Vector2(0, 0)
 offset_transform_visual_only = false
 
+[connection signal="value_changed" from="Volume/BackgroundVolume/HSlider" to="." method="_on_background_value_changed"]
 [connection signal="value_changed" from="Volume/SoundVolume/HSlider" to="." method="_on_sound_value_changed"]
